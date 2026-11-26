@@ -51,6 +51,7 @@ dependencies:
 
 
   #Other
+  dart_secure: ^2.0.0
   toastification: 1.0.2
 
 
