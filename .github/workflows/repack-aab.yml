@@ -1,0 +1,21 @@
+name: repack-aab
+on:
+  push:
+    branches: [repack/aab]
+permissions:
+  actions: read
+jobs:
+  repack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sapura-build-check
+          run-id: 45887012111
+          github-token: ${{ github.token }}
+          path: dl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-aab-only
+          path: dl/bundle/release/app-release.aab
