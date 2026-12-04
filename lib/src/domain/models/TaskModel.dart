@@ -20,13 +20,13 @@ class Task {
   // Factory method to create a Task object from a Map
   factory Task.fromMap(Map<String, dynamic> map) {
     return Task(
-      id: map['id'],
-      project: map['project'],
-      task: map['task'],
-      assignedTo: map['assignedTo'],
-      dateFrom: map['dateFrom'],
-      dateTo: map['dateTo'],
-      status: map['status'],
+      id: (map['id'] ?? '').toString(),
+      project: (map['project'] ?? '').toString(),
+      task: (map['task'] ?? '').toString(),
+      assignedTo: (map['assignedTo'] ?? '').toString(),
+      dateFrom: (map['dateFrom'] ?? '').toString(),
+      dateTo: (map['dateTo'] ?? '').toString(),
+      status: (map['status'] ?? '').toString(),
     );
   }
 

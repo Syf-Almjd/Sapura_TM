@@ -217,11 +217,14 @@ Widget fileChosen(fileUser, context) {
 }
 
 //Show a toast
-void showToast(String text, context) => toastification.show(
+void showToast(String text, context, {bool error = false}) =>
+    toastification.show(
       context: context,
       title: text,
       alignment: Alignment.bottomCenter,
-      primaryColor: Colors.green,
+      primaryColor: error
+          ? Theme.of(context).colorScheme.error
+          : Theme.of(context).colorScheme.primary,
       autoCloseDuration: const Duration(seconds: 3),
     );
 

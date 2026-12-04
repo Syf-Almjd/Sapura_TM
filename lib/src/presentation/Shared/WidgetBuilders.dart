@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
-import 'package:sapura_tm/src/config/utils/styles/app_colors.dart';
 
 import '../../data/remote/RemoteData_cubit/RemoteData_cubit.dart';
 import 'Components.dart';
@@ -163,37 +162,39 @@ Widget loadButton({
   Color? textColor,
   double? textSize,
   double? buttonElevation,
+  bool tonal = false,
+  IconData? icon,
   required Function() onPressed,
   required String buttonText,
 }) {
   return BlocBuilder<RemoteDataCubit, RemoteAppStates>(
       builder: (context, state) {
-    if (state is GettingData) {
-      return loadingAnimation(
-          loadingType: LoadingAnimationWidget.beat(
-              color: AppColors.primaryLight, size: getWidth(10, context)));
-    } else {
-      return Container(
-        width: buttonWidth ?? getWidth(80, context),
-        height: buttonHeight ?? 60.0,
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
-        child: ElevatedButton(
-          style: ElevatedButton.styleFrom(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20.0),
-              ),
-              elevation: buttonElevation ?? 10.0,
-              backgroundColor: AppColors.primaryLight),
-          onPressed: onPressed,
-          child: Text(
-            buttonText,
-            style: TextStyle(
-                fontSize: textSize ?? getWidth(10, context),
-                color: textColor ?? Colors.white),
-          ),
-        ),
-      );
-    }
+    final loading = state is GettingData;
+    final label = loading
+        ? SizedBox(
+            height: 22,
+            width: 22,
+            child: CircularProgressIndicator(
+                strokeWidth: 2.5,
+                color: tonal
+                    ? Theme.of(context).colorScheme.primary
+                    : Theme.of(context).colorScheme.onPrimary))
+        : Text(buttonText);
+    final action = loading ? null : onPressed;
+    final child = icon == null || loading ? label : Text(buttonText);
+    final button = tonal
+        ? FilledButton.tonalIcon(
+            onPressed: action,
+            icon: loading ? const SizedBox.shrink() : Icon(icon),
+            label: child)
+        : FilledButton.icon(
+            onPressed: action,
+            icon: icon == null || loading
+                ? const SizedBox.shrink()
+                : Icon(icon),
+            label: child);
+    return SizedBox(
+        width: buttonWidth, height: buttonHeight ?? 52, child: button);
   });
 }
 

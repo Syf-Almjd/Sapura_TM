@@ -101,7 +101,8 @@ class RemoteDataCubit extends Cubit<RemoteAppStates> {
       showToast("Successful Login", context);
       emit(GetDataSuccessful());
     } on FirebaseAuthException {
-      showToast("Successful Error", context);
+      showToast("Sign-in failed. Check your email and password.", context,
+          error: true);
 
       emit(GetDataError());
     }
