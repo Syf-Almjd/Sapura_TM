@@ -20,14 +20,13 @@ The Supura Task Management App is a simple and efficient solution for organizing
 
 ### Screenshots
 
-| Screenshot 1                                   | Screenshot 2 | Screenshot 3 |
-|------------------------------------------------|--------------|--------------|
-| ![Screenshot 1](assets/screenshots/image1.jpeg) | ![Screenshot 2](assets/screenshots/image2.jpeg) | ![Screenshot 3](assets/screenshots/image3.jpeg) |
+| Sign in | Home | Tasks |
+|---|---|---|
+| <img src="assets/screenshots/1-login-light.jpeg" width="220"> | <img src="assets/screenshots/2-home-light.jpeg" width="220"> | <img src="assets/screenshots/3-tasks-light.jpeg" width="220"> |
 
-| Screenshot 4 | Screenshot 5 |
-|--------------|--------------|
-| ![Screenshot 4](assets/screenshots/image4.jpeg) | ![Screenshot 5](assets/screenshots/image5.jpeg) |
-
+| Tasks (dark) | Edit task (dark) |
+|---|---|
+| <img src="assets/screenshots/4-tasks-dark.jpeg" width="220"> | <img src="assets/screenshots/5-edit-dark.jpeg" width="220"> |
 
 
 ## Usage
@@ -44,4 +43,3 @@ Contributions are welcome! Please follow our [contribution guidelines](CONTRIBUT
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
